@@ -1,3 +1,4 @@
+import 'package:chucker_flutter/src/helpers/curl_helper.dart';
 import 'package:chucker_flutter/src/helpers/extensions.dart';
 import 'package:chucker_flutter/src/localization/localization.dart';
 
@@ -36,6 +37,22 @@ class _ApiDetailsPageState extends State<ApiDetailsPage> {
         appBar: ChuckerAppBar(
           onBackPressed: () => context.navigator.pop(),
           actions: [
+            IconButton(
+              onPressed: () {
+                Clipboard.setData(
+                  ClipboardData(text: CurlHelper.getCurlCommand(widget.api)),
+                );
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      Localization.strings['curl_copied'] ??
+                          'cURL copied to clipboard',
+                    ),
+                  ),
+                );
+              },
+              icon: const Icon(Icons.code),
+            ),
             IconButton(
               onPressed: () {
                 Clipboard.setData(ClipboardData(text: widget.api.toString()));

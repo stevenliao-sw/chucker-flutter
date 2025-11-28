@@ -66,4 +66,5 @@ const _en = {
   'tree': 'Tree',
   'text': 'Text',
   'imageCouldNotBeLoaded': 'Image could not be loaded',
+  'curl_copied': 'cURL copied to clipboard',
 };
